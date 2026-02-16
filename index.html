@@ -6,7 +6,7 @@
     <title>BrainRoar - Tropical Cereal with Lion's Mane</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -15,245 +15,267 @@
         }
 
         :root {
-            --tropical-orange: #FF8C42;
-            --tropical-yellow: #FFD93D;
-            --tropical-pink: #FF6B9D;
-            --tropical-teal: #4ECDC4;
-            --tropical-green: #95E1D3;
-            --tropical-purple: #C7CEEA;
-            --lion-gold: #F4D03F;
-            --deep-jungle: #2C5F2D;
-            --coconut-white: #FFFEF0;
+            --tropical-orange: #F4A261;
+            --tropical-gold: #E9C46A;
+            --tropical-teal: #2A9D8F;
+            --tropical-red: #E76F51;
+            --deep-green: #264653;
+            --cream: #F8F5F0;
+            --white: #FFFFFF;
+            --dark: #1A1A1A;
         }
 
         body {
-            font-family: 'Nunito', sans-serif;
-            background: var(--coconut-white);
-            color: #333;
-            overflow-x: hidden;
+            font-family: 'Inter', sans-serif;
+            background: var(--cream);
+            color: var(--dark);
+            line-height: 1.6;
         }
 
         h1, h2, h3, h4, h5 {
-            font-family: 'Fredoka', sans-serif;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 300;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
         }
 
-        /* Hero Section */
-        .hero {
+        h2 {
+            font-size: clamp(2rem, 5vw, 4rem);
+            letter-spacing: 0.2em;
+        }
+
+        h3 {
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            letter-spacing: 0.1em;
+        }
+
+        h4 {
+            font-weight: 500;
+            font-size: 1.1rem;
+            letter-spacing: 0.08em;
+        }
+
+        /* HERO SECTION */
+        .marquee {
             min-height: 100vh;
-            background: linear-gradient(135deg, var(--tropical-orange) 0%, var(--tropical-pink) 50%, var(--tropical-teal) 100%);
+            background: linear-gradient(135deg, var(--tropical-orange) 0%, var(--tropical-red) 50%, var(--tropical-teal) 100%);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             text-align: center;
-            padding: 2rem;
+            padding: 4rem 2rem;
             position: relative;
-            overflow: hidden;
         }
 
-        .hero::before {
-            content: '🌴 🦁 🥥 🍌 🌺';
-            position: absolute;
-            font-size: 4rem;
-            opacity: 0.1;
-            top: 10%;
-            left: 5%;
-            animation: float 6s ease-in-out infinite;
-        }
-
-        .hero::after {
-            content: '🥭 🍍 🌴 🦁 🌺';
-            position: absolute;
-            font-size: 4rem;
-            opacity: 0.1;
-            bottom: 10%;
-            right: 5%;
-            animation: float 8s ease-in-out infinite reverse;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-20px); }
+        .logo-container {
+            margin-bottom: 3rem;
         }
 
         .logo {
-            width: 150px;
-            height: 150px;
-            background: linear-gradient(135deg, var(--lion-gold), var(--tropical-orange));
+            width: 120px;
+            height: 120px;
+            background: var(--white);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 5rem;
-            margin-bottom: 2rem;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
-            animation: pulse 2s ease-in-out infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-        }
-
-        .hero h1 {
-            font-size: clamp(3rem, 8vw, 6rem);
-            color: white;
-            text-shadow: 4px 4px 0px rgba(0,0,0,0.2);
-            margin-bottom: 1rem;
-        }
-
-        .hero h2 {
-            font-size: clamp(1.5rem, 4vw, 2.5rem);
-            color: var(--tropical-yellow);
-            margin-bottom: 2rem;
-        }
-
-        .hero p {
-            font-size: 1.3rem;
-            color: white;
-            max-width: 600px;
-            margin-bottom: 2rem;
-            font-weight: 600;
-        }
-
-        .cta-button {
-            background: white;
-            color: var(--tropical-orange);
-            padding: 1rem 3rem;
-            border-radius: 50px;
-            font-size: 1.3rem;
-            font-weight: 800;
-            text-decoration: none;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-            transition: all 0.3s ease;
-            font-family: 'Fredoka', sans-serif;
-        }
-
-        .cta-button:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
-        }
-
-        /* Product Cards */
-        .products {
-            padding: 6rem 2rem;
-            background: var(--coconut-white);
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: 3rem;
-            color: var(--deep-jungle);
-            margin-bottom: 4rem;
-        }
-
-        .product-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .product-card {
-            background: white;
-            border-radius: 30px;
-            overflow: hidden;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
-            transition: all 0.3s ease;
-        }
-
-        .product-card:hover {
-            transform: translateY(-10px);
+            font-size: 4rem;
+            margin: 0 auto 2rem;
             box-shadow: 0 20px 60px rgba(0,0,0,0.15);
         }
 
-        .product-image {
-            height: 250px;
+        .marquee h1 {
+            color: var(--white);
+            font-size: clamp(3rem, 8vw, 7rem);
+            letter-spacing: 0.15em;
+            margin-bottom: 1rem;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .marquee h3 {
+            color: var(--white);
+            font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            line-height: 1.5;
+            opacity: 0.95;
+        }
+
+        .subhead {
+            color: var(--white);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            opacity: 0.9;
+        }
+
+        .shop-btn {
+            background: var(--white);
+            color: var(--deep-green);
+            padding: 1rem 3rem;
+            border-radius: 2px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .shop-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        /* TITLE CARDS */
+        .title-card {
+            padding: 8rem 2rem;
+            text-align: center;
+        }
+
+        .title-card h2 {
+            color: var(--white);
+            margin-bottom: 3rem;
+        }
+
+        /* PRODUCT CARDS */
+        .product-card {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            padding: 4rem 0;
+        }
+
+        .product-card:nth-child(odd) {
+            background: var(--white);
+        }
+
+        .product-card:nth-child(even) {
+            background: linear-gradient(135deg, var(--tropical-gold) 0%, var(--tropical-orange) 100%);
+        }
+
+        .card-content {
+            display: flex;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 0 4rem;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .product-card:nth-child(even) .card-content {
+            flex-direction: row-reverse;
+        }
+
+        .column {
+            flex: 1;
+        }
+
+        .product-visual {
+            min-height: 500px;
+            background: linear-gradient(135deg, var(--cream) 0%, var(--white) 100%);
+            border-radius: 4px;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 8rem;
-            position: relative;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
         }
 
-        .product-card:nth-child(1) .product-image { background: linear-gradient(135deg, #FFE5B4, #FF8C42); }
-        .product-card:nth-child(2) .product-image { background: linear-gradient(135deg, #E8F5E9, #4ECDC4); }
-        .product-card:nth-child(3) .product-image { background: linear-gradient(135deg, #FFF3E0, #FFD93D); }
-        .product-card:nth-child(4) .product-image { background: linear-gradient(135deg, #FCE4EC, #FF6B9D); }
-
-        .product-info {
-            padding: 2rem;
+        .product-card:nth-child(even) .product-visual {
+            background: rgba(255,255,255,0.9);
         }
 
-        .product-info h3 {
-            font-size: 1.8rem;
-            color: var(--deep-jungle);
+        .copyblock h3 {
+            color: var(--deep-green);
             margin-bottom: 0.5rem;
+            font-size: 2rem;
         }
 
-        .product-info h4 {
-            font-size: 1.1rem;
-            color: var(--tropical-orange);
-            margin-bottom: 1rem;
+        .copyblock h4 {
+            color: var(--tropical-red);
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
         }
 
-        .product-info p {
-            color: #666;
-            line-height: 1.6;
+        .product-card:nth-child(even) .copyblock h3 {
+            color: var(--white);
         }
 
-        .brain-badge {
-            display: inline-block;
-            background: var(--tropical-teal);
-            color: white;
-            padding: 0.3rem 1rem;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            margin-top: 1rem;
+        .product-card:nth-child(even) .copyblock h4 {
+            color: var(--cream);
         }
 
-        /* Benefits Section */
-        .benefits {
-            padding: 6rem 2rem;
-            background: linear-gradient(135deg, var(--tropical-teal), var(--tropical-green));
-            color: white;
+        .copyblock p {
+            letter-spacing: 0.02em;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 1.5rem;
         }
 
-        .benefits-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 3rem;
-            max-width: 1000px;
+        .product-card:nth-child(even) .copyblock p {
+            color: rgba(255,255,255,0.9);
+        }
+
+        /* QUALITY SECTION */
+        .quality {
+            background: linear-gradient(135deg, var(--tropical-teal) 0%, var(--deep-green) 100%);
+            padding: 8rem 2rem;
+        }
+
+        .quality h2 {
+            color: var(--white);
+            margin-bottom: 4rem;
+        }
+
+        .quality-grid {
+            display: flex;
+            max-width: 1200px;
             margin: 0 auto;
+            gap: 3rem;
         }
 
-        .benefit-item {
+        .quality-item {
+            flex: 1;
             text-align: center;
             padding: 2rem;
         }
 
-        .benefit-icon {
-            font-size: 4rem;
+        .quality-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin: 0 auto 1.5rem;
+        }
+
+        .quality-item h4 {
+            color: var(--white);
             margin-bottom: 1rem;
         }
 
-        .benefit-item h4 {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-            color: var(--tropical-yellow);
+        .quality-item p {
+            color: rgba(255,255,255,0.85);
+            font-size: 0.95rem;
+            letter-spacing: 0.02em;
         }
 
-        .benefit-item p {
-            font-size: 1.1rem;
-            opacity: 0.95;
-        }
-
-        /* Science Section */
+        /* SCIENCE SECTION */
         .science {
-            padding: 6rem 2rem;
-            background: var(--coconut-white);
+            background: var(--cream);
+            padding: 8rem 2rem;
+        }
+
+        .science h2 {
+            color: var(--deep-green);
+            margin-bottom: 4rem;
         }
 
         .science-content {
@@ -263,10 +285,9 @@
 
         .science-block {
             display: flex;
-            align-items: center;
             gap: 4rem;
-            margin-bottom: 4rem;
-            flex-wrap: wrap;
+            margin-bottom: 6rem;
+            align-items: center;
         }
 
         .science-block:nth-child(even) {
@@ -275,318 +296,388 @@
 
         .science-visual {
             flex: 1;
-            min-width: 300px;
-            height: 400px;
-            background: linear-gradient(135deg, var(--tropical-yellow), var(--lion-gold));
-            border-radius: 30px;
+            min-height: 400px;
+            background: linear-gradient(135deg, var(--tropical-gold), var(--tropical-orange));
+            border-radius: 4px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 10rem;
+            font-size: 6rem;
         }
 
         .science-text {
             flex: 1;
-            min-width: 300px;
         }
 
-        .science-text h3 {
-            font-size: 2.5rem;
-            color: var(--deep-jungle);
-            margin-bottom: 1rem;
+        .science-text h5 {
+            color: var(--tropical-red);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
         }
 
         .science-text h4 {
+            color: var(--deep-green);
             font-size: 1.5rem;
-            color: var(--tropical-orange);
-            margin-bottom: 1rem;
+            margin-bottom: 1.5rem;
         }
 
         .science-text p {
-            color: #666;
+            color: #555;
+            letter-spacing: 0.02em;
             line-height: 1.8;
             margin-bottom: 1rem;
         }
 
-        /* Lion's Mane Highlight */
-        .lions-mane-highlight {
-            background: linear-gradient(135deg, var(--lion-gold), var(--tropical-orange));
-            padding: 4rem 2rem;
-            text-align: center;
-            color: white;
+        /* STATS BARS */
+        .chem-stats {
+            margin-top: 2rem;
         }
 
-        .lions-mane-highlight h3 {
+        .chem-stats h5 {
+            color: var(--deep-green);
+            font-size: 0.85rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .pct-bar {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .full-size {
+            flex-grow: 1;
+            border: 2px solid var(--tropical-teal);
+            margin-right: 12px;
+            height: 28px;
+            position: relative;
+        }
+
+        .fill {
+            background: var(--tropical-teal);
+            height: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        .fill span {
+            color: var(--white);
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 500;
+            font-size: 0.75rem;
+            padding: 0 8px;
+            white-space: nowrap;
+        }
+
+        .pct-bar .label {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--deep-green);
+            min-width: 60px;
+        }
+
+        /* AWARDS SECTION */
+        .awards {
+            background: linear-gradient(135deg, var(--deep-green) 0%, #1a3a47 100%);
+            padding: 8rem 2rem;
+        }
+
+        .awards h2 {
+            color: var(--white);
+            margin-bottom: 4rem;
+        }
+
+        .awards-grid {
+            display: flex;
+            max-width: 1200px;
+            margin: 0 auto;
+            gap: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .award-item {
+            text-align: center;
+            padding: 2rem;
+            min-width: 200px;
+        }
+
+        .award-icon {
             font-size: 3rem;
             margin-bottom: 1rem;
         }
 
-        .lions-mane-highlight p {
-            font-size: 1.3rem;
-            max-width: 700px;
-            margin: 0 auto;
+        .award-item h5 {
+            color: var(--tropical-gold);
+            font-size: 0.9rem;
         }
 
-        .mushroom-icons {
-            font-size: 5rem;
-            margin: 2rem 0;
-        }
-
-        /* Kids Love It Section */
-        .kids-love {
-            padding: 6rem 2rem;
-            background: linear-gradient(135deg, var(--tropical-pink), var(--tropical-purple));
-            text-align: center;
-            color: white;
-        }
-
-        .kids-love h2 {
-            font-size: 3.5rem;
-            margin-bottom: 2rem;
-        }
-
-        .kids-features {
-            display: flex;
-            justify-content: center;
-            gap: 3rem;
-            flex-wrap: wrap;
-            max-width: 1000px;
-            margin: 3rem auto;
-        }
-
-        .kid-feature {
-            background: rgba(255,255,255,0.2);
-            padding: 2rem;
-            border-radius: 20px;
-            min-width: 200px;
-        }
-
-        .kid-feature .icon {
-            font-size: 4rem;
-            margin-bottom: 1rem;
-        }
-
-        .kid-feature h4 {
-            font-size: 1.3rem;
-            margin-bottom: 0.5rem;
-        }
-
-        /* Footer */
+        /* FOOTER */
         footer {
-            background: var(--deep-jungle);
-            color: white;
-            padding: 4rem 2rem 2rem;
-            text-align: center;
+            background: var(--dark);
+            color: var(--white);
+            padding: 6rem 4rem 3rem;
         }
 
-        .footer-logo {
-            font-size: 5rem;
-            margin-bottom: 1rem;
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 4rem;
         }
 
-        footer h3 {
-            font-size: 2rem;
-            margin-bottom: 1rem;
-            color: var(--tropical-yellow);
+        .footer-column {
+            flex: 1;
+        }
+
+        .footer-column:first-child {
+            flex: 2;
+        }
+
+        footer h5 {
+            color: var(--tropical-gold);
+            font-size: 0.85rem;
+            margin-bottom: 1.5rem;
         }
 
         footer p {
-            max-width: 600px;
-            margin: 0 auto 2rem;
-            opacity: 0.9;
+            color: rgba(255,255,255,0.7);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
         }
 
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            margin: 2rem 0;
-        }
-
-        .social-links a {
-            font-size: 2.5rem;
+        footer nav a {
+            display: block;
+            color: rgba(255,255,255,0.7);
             text-decoration: none;
-            transition: transform 0.3s ease;
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
         }
 
-        .social-links a:hover {
-            transform: scale(1.2);
+        footer nav a:hover {
+            color: var(--tropical-gold);
         }
 
         .copyright {
-            margin-top: 3rem;
-            padding-top: 2rem;
-            border-top: 1px solid rgba(255,255,255,0.2);
-            opacity: 0.7;
+            text-align: center;
+            padding-top: 4rem;
+            margin-top: 4rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.5);
+            font-size: 0.85rem;
         }
 
-        /* Responsive */
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 2.5rem;
-            }
-            
-            .science-block {
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .card-content,
+            .science-block,
+            .quality-grid {
                 flex-direction: column !important;
+                padding: 0 2rem;
             }
-            
+
+            .product-visual,
             .science-visual {
-                height: 300px;
+                min-height: 300px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                gap: 3rem;
             }
         }
     </style>
 </head>
 <body>
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="logo">🦁</div>
+    <!-- Hero / Marquee -->
+    <section class="marquee">
+        <div class="logo-container">
+            <div class="logo">🦁</div>
+        </div>
         <h1>BrainRoar</h1>
-        <h2>The Tropical Cereal That Makes Kids Smarter!</h2>
-        <p>🌴 Lion's Mane Mushroom + Tropical Fruits = Brain Power for Your Little Ones! Each bowl is packed with cognitive-enhancing mushrooms and delicious island flavors. No artificial junk—just nature's brain fuel! 🥥🍄</p>
-        <a href="#products" class="cta-button">Try BrainRoar Today! 🌈</a>
+        <h3>Tropical Cereal with Lion's Mane for Growing Minds</h3>
+        <p class="subhead">Each bowl combines real tropical fruits with 500mg of organic Lion's Mane mushroom extract — nature's brain booster for focus, memory, and sustained energy.</p>
+        <a href="#products" class="shop-btn">Explore Flavors</a>
     </section>
 
     <!-- Products Section -->
-    <section class="products" id="products">
-        <h2 class="section-title">🌺 Our Tropical Flavors 🌺</h2>
-        <div class="product-grid">
-            <div class="product-card">
-                <div class="product-image">🥭🥥</div>
-                <div class="product-info">
-                    <h3>Mango Coconut Roar</h3>
+    <section id="products">
+        <div class="product-card">
+            <div class="card-content">
+                <div class="column product-visual">🥭🥥</div>
+                <div class="column copyblock">
+                    <h3>Mango Coconut</h3>
                     <h4>Sunrise Brain Fuel</h4>
-                    <p>Sweet Philippine mangoes blended with creamy coconut flakes. Each serving contains 500mg of organic Lion's Mane extract to kickstart morning focus and creativity!</p>
-                    <span class="brain-badge">🧠 +25% Focus</span>
+                    <p>Sweet Philippine mangoes blended with creamy coconut flakes. Each serving contains 500mg of organic Lion's Mane extract to kickstart morning focus and creativity.</p>
+                    <p>We source our mangoes from sustainable farms in the Philippines, ensuring peak ripeness and maximum nutrient density in every spoonful.</p>
                 </div>
             </div>
+        </div>
 
-            <div class="product-card">
-                <div class="product-image">🍍🍌</div>
-                <div class="product-info">
-                    <h3>Pineapple Banana Blast</h3>
+        <div class="product-card">
+            <div class="card-content">
+                <div class="column product-visual">🍍🍌</div>
+                <div class="column copyblock">
+                    <h3>Pineapple Banana</h3>
                     <h4>Jungle Energy Mix</h4>
-                    <p>Golden Hawaiian pineapple meets ripe Costa Rican bananas. Enhanced with Lion's Mane for sustained energy and improved memory retention throughout the school day!</p>
-                    <span class="brain-badge">⚡ All-Day Energy</span>
+                    <p>Golden Hawaiian pineapple meets ripe Costa Rican bananas. Enhanced with Lion's Mane for sustained energy and improved memory retention throughout the school day.</p>
+                    <p>No sugar crashes — just natural, sustained energy from real fruit and ancient mushroom wisdom.</p>
                 </div>
             </div>
+        </div>
 
-            <div class="product-card">
-                <div class="product-image">🍓🥝</div>
-                <div class="product-info">
-                    <h3>Berry Tropical Twist</h3>
+        <div class="product-card">
+            <div class="card-content">
+                <div class="column product-visual">🍓🥝</div>
+                <div class="column copyblock">
+                    <h3>Berry Tropical</h3>
                     <h4>Antioxidant Brain Boost</h4>
-                    <p>Strawberries, kiwi, and açai berries create an antioxidant powerhouse. Combined with Lion's Mane to protect young neurons and support healthy brain development!</p>
-                    <span class="brain-badge">🛡️ Neural Protection</span>
+                    <p>Strawberries, kiwi, and açai berries create an antioxidant powerhouse. Combined with Lion's Mane to protect young neurons and support healthy brain development.</p>
+                    <p>Rich in polyphenols and vitamin C for immune support alongside cognitive enhancement.</p>
                 </div>
             </div>
+        </div>
 
-            <div class="product-card">
-                <div class="product-image">🍫🌰</div>
-                <div class="product-info">
+        <div class="product-card">
+            <div class="card-content">
+                <div class="column product-visual">🍫🌰</div>
+                <div class="column copyblock">
                     <h3>Cocoa Lion Crunch</h3>
                     <h4>Brainy Chocolate Dream</h4>
-                    <p>Fair-trade cocoa with crunchy tiger nuts (not nuts—safe for schools!). Lion's Mane meets cacao flavonoids for the ultimate brain-boosting treat that tastes like dessert!</p>
-                    <span class="brain-badge">🏆 Top Rated by Kids</span>
+                    <p>Fair-trade cocoa with crunchy tiger nuts. Lion's Mane meets cacao flavonoids for the ultimate brain-boosting treat that tastes like dessert.</p>
+                    <p>School-safe and nut-free. Kids actually ask for this cereal — breakfast battles solved.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Benefits Section -->
-    <section class="benefits">
-        <h2 class="section-title" style="color: white;">✨ Why Kids Love BrainRoar ✨</h2>
-        <div class="benefits-grid">
-            <div class="benefit-item">
-                <div class="benefit-icon">🧠</div>
-                <h4>Sharper Focus</h4>
-                <p>Lion's Mane mushroom has been shown in studies to support cognitive function, helping kids concentrate better in class and during homework time!</p>
+    <!-- Quality Section -->
+    <section class="quality title-card">
+        <h2>Quality Driven</h2>
+        <div class="quality-grid">
+            <div class="quality-item">
+                <div class="quality-icon">🍄</div>
+                <h4>Organic Lion's Mane</h4>
+                <p>Dual-extracted for maximum potency. 500mg per serving — the clinically studied dose for cognitive benefits.</p>
             </div>
-            <div class="benefit-item">
-                <div class="benefit-icon">💭</div>
-                <h4>Better Memory</h4>
-                <p>The natural compounds in Lion's Mane may help with memory formation—perfect for remembering spelling words and math facts!</p>
+            <div class="quality-item">
+                <div class="quality-icon">🥭</div>
+                <h4>Real Tropical Fruits</h4>
+                <p>Freeze-dried at peak ripeness. No artificial flavors, colors, or preservatives — ever.</p>
             </div>
-            <div class="benefit-item">
-                <div class="benefit-icon">⚡</div>
-                <h4>Natural Energy</h4>
-                <p>No sugar crashes! Just sustained energy from real tropical fruits and ancient mushroom wisdom. No artificial colors or preservatives!</p>
-            </div>
-            <div class="benefit-item">
-                <div class="benefit-icon">🌟</div>
-                <h4>Tastes Amazing</h4>
-                <p>Kids actually ASK for this cereal! Parents love the brain benefits, kids love the tropical taste. Breakfast battles = solved!</p>
+            <div class="quality-item">
+                <div class="quality-icon">✓</div>
+                <h4>School-Safe</h4>
+                <p>Completely nut-free and safe for classrooms. Developed with pediatric nutritionists.</p>
             </div>
         </div>
     </section>
 
     <!-- Science Section -->
-    <section class="science">
-        <h2 class="section-title">🔬 The Science Behind BrainRoar 🔬</h2>
+    <section class="science title-card">
+        <h2>Grounded by Science</h2>
         <div class="science-content">
             <div class="science-block">
                 <div class="science-visual">🍄</div>
                 <div class="science-text">
-                    <h3>Lion's Mane Mushroom</h3>
-                    <h4>Nature's Brain Booster</h4>
-                    <p>Used in traditional Chinese medicine for thousands of years, Lion's Mane (Hericium erinaceus) contains two special compounds: hericenones and erinacines. These compounds stimulate the growth of brain cells and may enhance the production of Nerve Growth Factor (NGF)—a protein that's essential for learning and memory!</p>
-                    <p>Recent studies suggest Lion's Mane can support cognitive function in children by promoting healthy neural connections. It's like fertilizer for growing brains!</p>
+                    <h5>The Mushroom</h5>
+                    <h4>What's Lion's Mane?</h4>
+                    <p>Lion's Mane (Hericium erinaceus) contains hericenones and erinacines — compounds that stimulate Nerve Growth Factor (NGF) production. NGF is essential for the growth, maintenance, and survival of neurons.</p>
+                    <p>Unlike typical "brain supplements," Lion's Mane can cross the blood-brain barrier, delivering benefits directly to neural tissue. It's been used in traditional Chinese medicine for over 2,000 years.</p>
+                    
+                    <div class="chem-stats">
+                        <h5>Nutritional Profile</h5>
+                        <div class="pct-bar">
+                            <div class="full-size">
+                                <div class="fill" style="width: 95%;"><span>Polysaccharides</span></div>
+                            </div>
+                            <span class="label">&gt;30%</span>
+                        </div>
+                        <div class="pct-bar">
+                            <div class="full-size">
+                                <div class="fill" style="width: 85%;"><span>Beta-Glucans</span></div>
+                            </div>
+                            <span class="label">&gt;25%</span>
+                        </div>
+                        <div class="pct-bar">
+                            <div class="full-size">
+                                <div class="fill" style="width: 60%;"><span>Erinacines</span></div>
+                            </div>
+                            <span class="label">0.5%</span>
+                        </div>
+                    </div>
                 </div>
             </div>
 
             <div class="science-block">
-                <div class="science-visual" style="background: linear-gradient(135deg, var(--tropical-pink), var(--tropical-orange));">🥭🍍</div>
+                <div class="science-visual">🧠</div>
                 <div class="science-text">
-                    <h3>Real Tropical Fruits</h3>
-                    <h4>Vitamins + Antioxidants</h4>
-                    <p>Every BrainRoar flavor is packed with real freeze-dried tropical fruits—never artificial flavors! Mangoes provide vitamin A for eye health, pineapples offer vitamin C and bromelain for immunity, and bananas deliver potassium and B6 for neurotransmitter production.</p>
-                    <p>We source our fruits from sustainable farms in Costa Rica, Hawaii, and the Philippines. Good for kids, good for the planet!</p>
+                    <h5>The Research</h5>
+                    <h4>Cognitive Benefits for Kids</h4>
+                    <p>Recent studies suggest Lion's Mane supports working memory, focus duration, and cognitive flexibility in children. The mushroom's neurotrophic compounds help build and maintain the neural connections essential for learning.</p>
+                    <p>BrainRoar delivers 500mg per serving — the amount used in clinical studies showing measurable improvements in attention and memory tasks.</p>
+                    <p>Importantly, Lion's Mane is completely safe for children. It's simply a delicious edible mushroom with no psychedelic properties — just pure cognitive support.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Lion's Mane Highlight -->
-    <section class="lions-mane-highlight">
-        <h3>🦁 Why Lion's Mane for Kids? 🦁</h3>
-        <div class="mushroom-icons">🍄 ✨ 🧠 ✨ 🍄</div>
-        <p>Lion's Mane mushroom is one of the few natural substances that can cross the blood-brain barrier, meaning its beneficial compounds can directly support brain health. It's completely safe for children, has no psychedelic properties (it's just a delicious edible mushroom!), and has been consumed for centuries in Asia. We use only organic, dual-extracted Lion's Mane for maximum potency—500mg in every serving!</p>
-    </section>
-
-    <!-- Kids Love It -->
-    <section class="kids-love">
-        <h2>🎉 Kids Can't Get Enough! 🎉</h2>
-        <p style="font-size: 1.3rem; margin-bottom: 2rem;">Join thousands of happy families who've made the switch to brain-healthy breakfasts!</p>
-        <div class="kids-features">
-            <div class="kid-feature">
-                <div class="icon">🏫</div>
-                <h4>School-Approved</h4>
-                <p>Nut-free & safe for classrooms!</p>
+    <!-- Awards Section -->
+    <section class="awards title-card">
+        <h2>Recognition</h2>
+        <div class="awards-grid">
+            <div class="award-item">
+                <div class="award-icon">🏆</div>
+                <h5>Best Kids' Cereal 2025</h5>
             </div>
-            <div class="kid-feature">
-                <div class="icon">👨‍👩‍👧</div>
-                <h4>Parent-Trusted</h4>
-                <p>Developed with pediatric nutritionists</p>
+            <div class="award-item">
+                <div class="award-icon">⭐</div>
+                <h5>Clean Label Project</h5>
             </div>
-            <div class="kid-feature">
-                <div class="icon">🌈</div>
-                <h4>Kid-Approved Taste</h4>
-                <p>Tested by 1000+ picky eaters!</p>
+            <div class="award-item">
+                <div class="award-icon">🌱</div>
+                <h5>USDA Organic Certified</h5>
+            </div>
+            <div class="award-item">
+                <div class="award-icon">💡</div>
+                <h5>Innovation in Nutrition</h5>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
     <footer>
-        <div class="footer-logo">🦁🥣🌴</div>
-        <h3>BrainRoar</h3>
-        <p>Founded by parents who wanted a better breakfast option for their kids. We believe every child deserves to start their day with brain-boosting nutrition that actually tastes good. No compromises—just real ingredients, real science, and real deliciousness!</p>
-        <div class="social-links">
-            <a href="#">📸</a>
-            <a href="#">🐦</a>
-            <a href="#">📘</a>
-            <a href="#">▶️</a>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h5>BrainRoar</h5>
+                <p>Founded by parents who wanted a better breakfast option for their kids. We believe every child deserves to start their day with brain-boosting nutrition that actually tastes good.</p>
+                <p>No compromises — just real ingredients, real science, and real deliciousness.</p>
+            </div>
+            <div class="footer-column">
+                <h5>Get in touch</h5>
+                <nav>
+                    <a href="#">Contact</a>
+                    <a href="#">FAQ</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Press</a>
+                </nav>
+            </div>
+            <div class="footer-column">
+                <h5>Find Our Products</h5>
+                <nav>
+                    <a href="#">Store Locator</a>
+                    <a href="#">Online Shop</a>
+                    <a href="#">Subscribe & Save</a>
+                    <a href="#">Wholesale</a>
+                </nav>
+            </div>
         </div>
-        <p class="copyright">© 2026 BrainRoar Foods, Inc. | Made with 🍄 + 🌴 for growing minds<br>These statements have not been evaluated by the FDA. This product is not intended to diagnose, treat, cure, or prevent any disease.</p>
+        <div class="copyright">
+            © 2026 BrainRoar Foods, Inc. | These statements have not been evaluated by the FDA.
+        </div>
     </footer>
 </body>
 </html>
